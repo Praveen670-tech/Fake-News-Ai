@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake News AI - Home</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">📰 Fake News AI</a>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                <li class="nav-item" id="userNav" style="display: none;">
+                    <a href="dashboard.html" class="nav-link">Dashboard</a>
+                </li>
+                <li class="nav-item" id="adminNav" style="display: none;">
+                    <a href="admin.html" class="nav-link">Admin</a>
+                </li>
+                <li class="nav-item" id="authNav">
+                    <a href="login.html" class="nav-link">Login</a>
+                </li>
+                <li class="nav-item" id="logoutNav" style="display: none;">
+                    <button class="nav-link logout-btn" onclick="handleLogout()">Logout</button>
+                </li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Detect Fake News with AI</h1>
+                <p>Advanced artificial intelligence to help you identify misinformation and verify authentic content</p>
+                <div class="hero-buttons">
+                    <a href="login.html" class="btn btn-primary">Get Started</a>
+                    <a href="#features" class="btn btn-secondary">Learn More</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="features">
+            <h2>Why Choose Fake News AI?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Advanced Analysis</h3>
+                    <p>Our AI uses cutting-edge algorithms to analyze text patterns and detect misinformation</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Instant Results</h3>
+                    <p>Get real-time analysis results with confidence scores and detailed explanations</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Secure & Private</h3>
+                    <p>Your data is encrypted and protected. We never share your information</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Easy to Use</h3>
+                    <p>Simple interface designed for everyone. No technical knowledge required</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="how-it-works">
+            <h2>How It Works</h2>
+            <div class="steps-grid">
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <h4>Submit Content</h4>
+                    <p>Paste the article or text you want to verify</p>
+                </div>
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <h4>AI Analysis</h4>
+                    <p>Our models analyze the content for misinformation signals</p>
+                </div>
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <h4>Get Results</h4>
+                    <p>Receive detailed analysis with credibility score</p>
+                </div>
+                <div class="step">
+                    <span class="step-number">4</span>
+                    <h4>Share & Learn</h4>
+                    <p>Share results with others and educate about misinformation</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta">
+            <h2>Ready to Fight Misinformation?</h2>
+            <p>Join thousands of users who trust Fake News AI for content verification</p>
+            <a href="signup.html" class="btn btn-primary btn-large">Create Free Account</a>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2026 Fake News AI. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/api-client.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

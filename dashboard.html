@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Fake News AI</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+            <a href="index.html">📰 Fake News AI</a>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item"><a href="#" class="nav-link" onclick="goToDashboard()">Dashboard</a></li>
+                <li class="nav-item" id="adminNav" style="display: none;">
+                    <a href="#" class="nav-link" onclick="goToAdmin()">Admin</a>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link logout-btn" onclick="handleLogout()">Logout</button>
+                </li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <div class="dashboard-container">
+            <!-- 🔥 Home Grid Section -->
+            <section id="home-section">
+                <div class="dashboard-welcome">
+                    <div class="welcome-header">
+                        <img src="img/amd-logo.png" alt="AMD Logo" class="amd-welcome-logo">
+                        <h1>Welcome to Dashboard</h1>
+                    </div>
+                    <p>Hello, <strong id="userName">User</strong>! 👋</p>
+                    <div id="amd-badge" class="amd-badge" style="display: none;">
+                        🚀 AMD AI Powered & Optimized
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <div class="card-icon">📝</div>
+                        <h3>Analyze News Article</h3>
+                        <p>Submit an article to analyze for potential fake news</p>
+                        <button class="btn btn-primary" onclick="goToAnalysis()">Analyze Now</button>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <div class="card-icon">📊</div>
+                        <h3>View Analytics</h3>
+                        <p>Track your analysis history and view detailed reports</p>
+                        <button class="btn btn-primary" onclick="goToAnalytics()">View Reports</button>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <div class="card-icon">🛡️</div>
+                        <h3>Learn More</h3>
+                        <p>Understand how our AI models detect fake news</p>
+                        <button class="btn btn-primary" onclick="goToLearn()">Learn</button>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <div class="card-icon">⚙️</div>
+                        <h3>Settings</h3>
+                        <p>Manage your account preferences and settings</p>
+                        <button class="btn btn-primary" onclick="goToSettings()">Configure</button>
+                    </div>
+
+                    <div class="dashboard-card amd-highlight">
+                        <div class="card-icon">🚀</div>
+                        <h3>AMD Diagnostics</h3>
+                        <p>Check hardware acceleration and AMD AI Stack status</p>
+                        <button class="btn btn-primary" style="background: #ed1c24; border: none;"
+                            onclick="showAmdDiagnostics()">View Stats</button>
+                    </div>
+                </div>
+
+                <section class="how-it-works">
+                    <h2>How to Use</h2>
+                    <div class="steps-grid">
+                        <div class="step">
+                            <span class="step-number">1</span>
+                            <h4>Submit Content</h4>
+                            <p>Paste the article text or provide a URL</p>
+                        </div>
+                        <div class="step">
+                            <span class="step-number">2</span>
+                            <h4>AI Analysis</h4>
+                            <p>Our AI analyzes the content using advanced models</p>
+                        </div>
+                        <div class="step">
+                            <span class="step-number">3</span>
+                            <h4>Get Results</h4>
+                            <p>Receive detailed analysis with confidence scores</p>
+                        </div>
+                        <div class="step">
+                            <span class="step-number">4</span>
+                            <h4>Take Action</h4>
+                            <p>Share results and educate others about misinformation</p>
+                        </div>
+                    </div>
+                </section>
+            </section>
+
+            <!-- Page Sections -->
+            <section class="analysis-section hidden-section" id="analysis-section">
+                <button class="btn btn-secondary" onclick="goToDashboard()" style="margin-bottom: 1.5rem;">← Back to
+                    Home</button>
+                <h2>Analyze Text or Image With AI</h2>
+                <div class="form-group">
+                    <label for="analysisInput">Enter text to analyze</label>
+                    <textarea id="analysisInput" rows="5" placeholder="Paste article or notice text here"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="imageInput">Or upload an image of the news</label>
+                    <input type="file" id="imageInput" accept="image/*">
+                </div>
+                <div class="analysis-buttons">
+                    <button class="btn btn-primary" id="analyzeBtn">Analyze Text</button>
+                    <button class="btn btn-primary" id="analyzeImageBtn">Analyze Image</button>
+                    <button class="btn btn-secondary" id="downloadPdfBtn">Download PDF</button>
+                </div>
+                <div id="analysisError" class="error-message" style="display: none;"></div>
+                <div id="analysisResult" class="success-message" style="display: none;"></div>
+            </section>
+
+            <section class="analytics-section hidden-section" id="analytics-section">
+                <button class="btn btn-secondary" onclick="goToDashboard()" style="margin-bottom: 1.5rem;">← Back to
+                    Home</button>
+                <h2>Your Analysis Analytics</h2>
+                <div class="analytics-controls">
+                    <button class="btn btn-secondary" onclick="exportAnalyticsPdf()">Download History PDF</button>
+                    <div class="filter-group">
+                        <select id="predictionFilter" onchange="filterAnalytics()">
+                            <option value="all">All Predictions</option>
+                            <option value="FAKE">Fake Only</option>
+                            <option value="REAL">Real Only</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Date & Time</th>
+                                <th>Content Snippet</th>
+                                <th>Prediction</th>
+                                <th>Confidence</th>
+                            </tr>
+                        </thead>
+                        <tbody id="analyticsTableBody">
+                            <!-- History will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="learn-section hidden-section" id="learn-section">
+                <button class="btn btn-secondary" onclick="goToDashboard()" style="margin-bottom: 1.5rem;">← Back to
+                    Home</button>
+                <h2>AI Technology Explanation</h2>
+                <div class="learn-content">
+                    <div class="learn-card amd-highlight">
+                        <h3>AMD Slingshot Hackathon Showcase</h3>
+                        <p>This project is optimized for the <strong>AMD AI Stack</strong>. Key features include:</p>
+                        <ul>
+                            <li><strong>Ryzen AI Compatibility:</strong> Inference engine optimized for AMD Ryzen™
+                                7000/8000 series NPUs.</li>
+                            <li><strong>ROCm Integration:</strong> Ready for hardware acceleration on AMD Radeon™ and
+                                Instinct™ GPUs.</li>
+                            <li><strong>ZenDNN Optimization:</strong> Leveraging AMD's deep learning libraries for
+                                high-performance CPU inference.</li>
+                            <li><strong>DirectML Support:</strong> Seamless hardware acceleration across the Windows
+                                ecosystem.</li>
+                        </ul>
+                    </div>
+
+                    <div class="learn-card">
+                        <h3>Project Overview</h3>
+                        <p>CampusShield AI is a specialized fake news and scam detector designed for students. It
+                            identifies misinformation in multiple languages including English, Tamil, Hindi, and Telugu.
+                        </p>
+                    </div>
+
+                    <div class="learn-card">
+                        <h3>Tech Stack</h3>
+                        <ul>
+                            <li><strong>Frontend:</strong> Vanilla JS / HTML / CSS (SPA Architecture)</li>
+                            <li><strong>Backend:</strong> Spring Boot (Java) with JWT Authentication</li>
+                            <li><strong>AI Service:</strong> FastAPI (Python)</li>
+                            <li><strong>OCR:</strong> Tesseract OCR for Image Analysis</li>
+                        </ul>
+                    </div>
+
+                    <div class="learn-card">
+                        <h3>How it Works</h3>
+                        <p>Our detection engine uses Natural Language Processing (NLP) techniques to analyze text
+                            patterns. It looks for:</p>
+                        <ul>
+                            <li>Linguistic markers of misinformation (miracle claims, clickbait)</li>
+                            <li>Heuristic scoring based on trusted news agency identification</li>
+                            <li>Sentiment and punctuation analysis (excessive exclamations, ALL CAPS)</li>
+                        </ul>
+                    </div>
+
+                    <div class="learn-card">
+                        <h3>ML Algorithms & Pipeline</h3>
+                        <p>The current version utilizes a <strong>Multilingual Heuristic Classifier</strong> integrated
+                            with a <strong>Data Processing Pipeline</strong> that cleans noise from OCR extractions
+                            (like advertisements) and cross-references trusted sources (AP, Reuters, The Hindu).</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="settings-section hidden-section" id="settings-section">
+                <button class="btn btn-secondary" onclick="goToDashboard()" style="margin-bottom: 1.5rem;">← Back to
+                    Home</button>
+                <h2>Settings & Account</h2>
+                <div class="settings-container">
+                    <div class="settings-group">
+                        <h3>Account Details</h3>
+                        <div class="form-group">
+                            <label>Username</label>
+                            <input type="text" id="settingsUsername" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="text" id="settingsEmail" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label>Update Password</label>
+                            <input type="password" id="newPassword" placeholder="Enter new password (placeholder)">
+                        </div>
+                    </div>
+
+                    <div class="settings-group">
+                        <h3>Theme & Preferences</h3>
+                        <div class="form-group">
+                            <label class="switch-label">
+                                <span>Dark Mode</span>
+                                <input type="checkbox" id="darkModeToggle" onchange="toggleTheme()">
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label>Preferred Language</label>
+                            <select id="preferredLanguage">
+                                <option value="auto">Auto detect</option>
+                                <option value="en">English</option>
+                                <option value="ta">Tamil</option>
+                                <option value="hi">Hindi</option>
+                                <option value="te">Telugu</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="settings-actions">
+                        <button class="btn btn-primary" id="saveSettingsBtn">Save Preferences</button>
+                        <button class="btn btn-danger" onclick="handleLogout()">Logout</button>
+                    </div>
+                    <div id="settingsMessage" class="success-message" style="display: none;"></div>
+                </div>
+            </section>
+
+            <section class="admin-section hidden-section" id="admin-section">
+                <button class="btn btn-secondary" onclick="goToDashboard()" style="margin-bottom: 1.5rem;">← Back to
+                    Home</button>
+                <h2>Admin Panel - User Sessions</h2>
+                <div class="admin-controls">
+                    <button class="btn btn-secondary" onclick="exportAdminPdf()">Export to PDF</button>
+                    <button class="btn btn-primary" onclick="loadAdminSessions()">Refresh Data</button>
+                </div>
+                <div class="table-container">
+                    <table class="admin-table" id="adminTable">
+                        <thead>
+                            <tr>
+                                <th>Username</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Login Time</th>
+                                <th>Logout Time</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminTableBody">
+                            <!-- Sessions will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <!-- AMD Diagnostics Modal -->
+        <div id="amdModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeAmdModal()">&times;</span>
+                <div class="amd-modal-header">
+                    <img src="img/amd-logo.png" alt="AMD Logo" style="height: 40px;">
+                    <h2>Hardware Acceleration Diagnostics</h2>
+                </div>
+                <div id="amd-details" class="amd-details">
+                    <p>Scanning hardware...</p>
+                </div>
+                <div class="amd-tech-links">
+                    <h4>Optimized Technologies:</h4>
+                    <span class="tech-tag">Ryzen AI</span>
+                    <span class="tech-tag">ROCm</span>
+                    <span class="tech-tag">ZenDNN</span>
+                    <span class="tech-tag">DirectML</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2026 Fake News AI. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"
+        integrity="sha512-YkqF1q7zu0rF9UqFJIBqJ3wpBcqkF3YhxqT6WpzfP88LGWGqIOrBX7aQyHOPt90Zaalt2c6f+7kP3Gk5aC2KGQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="js/api-client.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,66 @@
+.reports-container {
+    padding: 2rem 0
+}
+
+.reports-controls {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    align-items: center
+}
+
+.reports-controls label {
+    font-weight: 600
+}
+
+.reports-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem
+}
+
+.report-item {
+    background: #fff;
+    padding: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06)
+}
+
+.report-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center
+}
+
+.report-title {
+    font-weight: 700
+}
+
+.report-pred {
+    padding: 0.25rem 0.5rem;
+    border-radius: 6px;
+    font-weight: 700
+}
+
+.report-pred.fake {
+    background: #fdecea;
+    color: #c0392b
+}
+
+.report-pred.real {
+    background: #e9f7ef;
+    color: #1e8449
+}
+
+.report-meta {
+    display: flex;
+    gap: 1rem;
+    color: #666;
+    font-size: 0.9rem;
+    margin-top: 0.5rem
+}
+
+.report-explain {
+    margin-top: 0.75rem;
+    color: #444
+}
